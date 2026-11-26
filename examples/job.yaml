@@ -1,0 +1,12 @@
+# gpuq submit -f examples/job.yaml --dry-run
+name: llama-finetune
+partition: gpu
+gpus: 16          # total across all nodes
+gpu_type: h100    # optional
+nodes: 2          # optional; gpus must divide evenly
+time: 4h          # 90m, 4h, 1d2h
+workdir: /home/me/train
+env:
+  NCCL_DEBUG: INFO
+command: |
+  srun python train.py --config configs/70b.yaml

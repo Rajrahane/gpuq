@@ -1,0 +1,10 @@
+# Written for golangci-lint v2; adjust if you pin v1.
+version: "2"
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - errorlint
+    - misspell
+    - noctx
+    - unconvert
